@@ -31,7 +31,7 @@ export default function Home() {
   return (
     <main className="relative min-h-screen w-full flex flex-col justify-center items-center overflow-hidden bg-background py-16 lg:py-0 transition-colors duration-500">
       
-      {/* 🌙 Dark Mode Switcher */}
+      {/*  Dark Mode Switcher */}
       <ThemeToggle />
 
       {/* ── BACKGROUND CANVAS ── */}
@@ -120,7 +120,7 @@ export default function Home() {
               icon={Gavel}
               label="Matters"
               delay={0.4}
-              className="left-0 top-2 scale-[1.02] origin-left"
+              className="left-[70%] top-2 scale-[1.5] origin-left"
             />
           </div>
         </motion.div>
@@ -138,7 +138,7 @@ export default function Home() {
               icon={Receipt}
               label="Billing"
               delay={0}
-              className="left-[45%] top-[10%] lg:top-[12%]"
+              className="left-[35%] top-[50%] lg:top-[40%] scale-150"
             />
 
             {/* 3. JOHN DOE - PORTAL (Custom Message Box Variant) */}
@@ -147,17 +147,17 @@ export default function Home() {
               rotation={3}
               variant="portal"
               delay={0.8}
-              className="left-[42%] lg:left-[44%] top-[45%] lg:top-[50%]"
+              className="left-[42%] lg:left-[15%] top-[45%] lg:top-[60%]"
             />
 
             {/* 4. TASKS (Dark Indigo Pill) */}
             <FloatingCard
               color="dark"
-              rotation={6}
+              rotation={0}
               icon={CheckSquare}
               label="Tasks"
               delay={1.2}
-              className="left-[22%] lg:left-[24%] top-[70%] lg:top-[74%]"
+              className="left-[22%] lg:left-[1%] top-[70%] lg:top-[84%] scale-150"
             />
 
             {/* 5. DOCUMENTS (Very Dark Slate Pill) */}
@@ -167,7 +167,7 @@ export default function Home() {
               icon={FileText}
               label="Documents"
               delay={1.6}
-              className="left-[64%] lg:left-[66%] top-[66%] lg:top-[70%]"
+              className="left-[64%] lg:left-[53%] top-[66%] lg:top-[85%] scale-140"
             />
 
           </div>
@@ -225,7 +225,7 @@ export default function Home() {
                 icon={CheckSquare}
                 label="Tasks"
                 delay={0.3}
-                className="w-full left-0 top-0 h-full flex items-center justify-start px-6 rounded-[1.2rem]"
+                className="w-full left-0 top-0 h-full flex items-center justify-start px-6 rounded-[1.rem]"
               />
             </div>
 

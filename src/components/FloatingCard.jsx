@@ -54,27 +54,79 @@ export default function FloatingCard({
 
   const scheme = colorMap[color] || colorMap.blue;
 
+  const [isDragged, setIsDragged] = React.useState(false);
+
   // Animate values
   const baseRotationStyle = { "--base-rotation": `${rotation}deg` };
 
+  // Drag configurations with custom momentum, elastic bounds, and console logging
+  const dragProps = {
+    drag: true,
+    dragMomentum: true,
+    dragElastic: 0.15,
+    dragTransition: { power: 0.12, timeConstant: 200 },
+    onDragStart: () => {
+      setIsDragged(true);
+      const cardName = label || (variant === "portal" ? "Portal Card" : "Floating Card");
+      console.log(
+        `%c[Drag Start] %c${cardName} %c| Rotation: ${rotation}deg`,
+        "color: #ea580c; font-weight: bold;",
+        "color: #3b82f6; font-weight: bold;",
+        "color: #a1a1aa;"
+      );
+    },
+    onDrag: (event, info) => {
+      const cardName = label || (variant === "portal" ? "Portal Card" : "Floating Card");
+      console.log(
+        `%c[Dragging] %c${cardName} %c| Offset: { x: ${info.offset.x.toFixed(1)}px, y: ${info.offset.y.toFixed(1)}px } | ClientPoint: { x: ${info.point.x.toFixed(0)}px, y: ${info.point.y.toFixed(0)}px } | Rotation: ${rotation}deg`,
+        "color: #eab308; font-weight: bold;",
+        "color: #3b82f6; font-weight: bold;",
+        "color: #a1a1aa;"
+      );
+    },
+    onDragEnd: (event, info) => {
+      const cardName = label || (variant === "portal" ? "Portal Card" : "Floating Card");
+      console.log(
+        `%c[Drag End] %c${cardName} %c| Final Offset: { x: ${info.offset.x.toFixed(1)}px, y: ${info.offset.y.toFixed(1)}px } | Final Rotation: ${rotation}deg`,
+        "color: #22c55e; font-weight: bold;",
+        "color: #3b82f6; font-weight: bold;",
+        "color: #a1a1aa;"
+      );
+    },
+    whileDrag: {
+      scale: 1.06,
+      boxShadow: "0 35px 60px -15px rgba(0, 0, 0, 0.3)",
+      zIndex: 50,
+      cursor: "grabbing",
+    },
+  };
+
   if (variant === "portal") {
-    return (
-      <motion.div
-        style={baseRotationStyle}
-        initial={{ opacity: 0, y: 30, rotate: rotation }}
-        animate={{
+    const animateConfig = isDragged
+      ? { opacity: 1 }
+      : {
           opacity: 1,
           y: [0, -10, 0],
           rotate: [rotation, rotation + 0.5, rotation],
-        }}
-        whileHover={{
+        };
+
+    const hoverConfig = isDragged
+      ? {
+          scale: 1.03,
+          boxShadow: "0 25px 40px -10px rgba(0,0,0,0.15)",
+          transition: { duration: 0.2 },
+        }
+      : {
           scale: 1.03,
           y: -5,
           rotate: rotation + (rotation > 0 ? 0.8 : -0.8),
           boxShadow: "0 25px 40px -10px rgba(0,0,0,0.15)",
           transition: { duration: 0.2 },
-        }}
-        transition={{
+        };
+
+    const transitionConfig = isDragged
+      ? { opacity: { duration: 0.8, delay: delay * 0.2 } }
+      : {
           y: {
             duration: 6,
             repeat: Infinity,
@@ -88,8 +140,17 @@ export default function FloatingCard({
             delay: delay + 0.5,
           },
           opacity: { duration: 0.8, delay: delay * 0.2 },
-        }}
-        className={`absolute cursor-pointer rounded-[1.75rem] border backdrop-blur-[16px] -webkit-backdrop-blur-[16px] ${scheme.bg} ${scheme.border} ${scheme.shadow} p-4 sm:p-5 w-[280px] sm:w-[340px] flex items-stretch gap-4 select-none ${className}`}
+        };
+
+    return (
+      <motion.div
+        style={baseRotationStyle}
+        initial={{ opacity: 0, y: 30, rotate: rotation }}
+        animate={animateConfig}
+        whileHover={hoverConfig}
+        transition={transitionConfig}
+        {...dragProps}
+        className={`absolute cursor-grab active:cursor-grabbing rounded-[1.75rem] border backdrop-blur-[16px] -webkit-backdrop-blur-[16px] ${scheme.bg} ${scheme.border} ${scheme.shadow} p-4 sm:p-5 w-[280px] sm:w-[340px] flex items-stretch gap-4 select-none ${className}`}
       >
         {/* Left Orange Accent bar */}
         <div className="w-[4px] rounded-full bg-[#db7a2c] flex-shrink-0" />
@@ -138,24 +199,31 @@ export default function FloatingCard({
     );
   }
 
-  // Standard labeled capsule variant
-  return (
-    <motion.div
-      style={baseRotationStyle}
-      initial={{ opacity: 0, y: 40, rotate: rotation }}
-      animate={{
+  const animateConfigStandard = isDragged
+    ? { opacity: 1 }
+    : {
         opacity: 1,
         y: [0, -12, 0],
         rotate: [rotation, rotation + 0.6, rotation],
-      }}
-      whileHover={{
+      };
+
+  const hoverConfigStandard = isDragged
+    ? {
+        scale: 1.05,
+        boxShadow: "0 25px 40px -10px rgba(0,0,0,0.15)",
+        transition: { duration: 0.2 },
+      }
+    : {
         scale: 1.05,
         y: -6,
         rotate: rotation + (rotation > 0 ? 1 : -1),
         boxShadow: "0 25px 40px -10px rgba(0,0,0,0.15)",
         transition: { duration: 0.2 },
-      }}
-      transition={{
+      };
+
+  const transitionConfigStandard = isDragged
+    ? { opacity: { duration: 0.8, delay: delay * 0.2 } }
+    : {
         y: {
           duration: 6,
           repeat: Infinity,
@@ -169,8 +237,18 @@ export default function FloatingCard({
           delay: delay + 0.3,
         },
         opacity: { duration: 0.8, delay: delay * 0.2 },
-      }}
-      className={`absolute cursor-pointer rounded-full border border-solid py-2.5 px-6 sm:py-3.5 sm:px-8.5 flex items-center justify-center gap-2.5 sm:gap-3.5 select-none ${scheme.bg} ${scheme.border} ${scheme.shadow} ${className}`}
+      };
+
+  // Standard labeled capsule variant
+  return (
+    <motion.div
+      style={baseRotationStyle}
+      initial={{ opacity: 0, y: 40, rotate: rotation }}
+      animate={animateConfigStandard}
+      whileHover={hoverConfigStandard}
+      transition={transitionConfigStandard}
+      {...dragProps}
+      className={`absolute cursor-grab active:cursor-grabbing rounded-full border border-solid py-2.5 px-6 sm:py-3.5 sm:px-8.5 flex items-center justify-center gap-2.5 sm:gap-3.5 select-none ${scheme.bg} ${scheme.border} ${scheme.shadow} ${className}`}
     >
       {Icon && <Icon className={`w-5.5 h-5.5 sm:w-6.5 sm:h-6.5 ${scheme.icon} stroke-[2.2] flex-shrink-0`} />}
       
